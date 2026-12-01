@@ -39,6 +39,8 @@ def main():
     if len(pitch) > CHAR_LIMIT:
         fail("the pitch is %d characters, over the %d limit"
              % (len(pitch), CHAR_LIMIT))
+    if "\n" in pitch or "\r" in pitch:
+        fail("the pitch must be one flowing text, no line breaks")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
